@@ -1,0 +1,136 @@
+/* ==========================================================================
+   VOYAGER ARCHIVE — config.js
+   EDIT THIS FILE to change your name, photo, skills, projects, etc.
+   Text in two languages is written as an array: ["Bahasa Indonesia", "English"]
+   Every "PLACEHOLDER" below is an example. Replace it with your real info.
+   ========================================================================== */
+window.PORTFOLIO = {
+  owner: {
+    name: "Nur Mukti Budiman",
+    photo: "assets/images/profile.jpg",          // replace the file or change the path
+    email: "your.email@example.com",             // TODO: your real email
+    github: "https://github.com/your-username",  // TODO
+    linkedin: "https://www.linkedin.com/in/your-username", // TODO
+    cv: "assets/documents/CV-Nur-Mukti-Budiman.pdf",       // replace the PDF
+    location: ["Indonesia", "Indonesia"],
+    school: "SMK Negeri 2 — (Sekolah Menengah Kejuruan)", // or "SMK Negeri 2 — Vocational High School"
+    major: ["PPLG — Pengembangan Perangkat Lunak dan Gim", "PPLG — Software and Game Development"],
+    period: "2026 — On Going",
+    interest: ["Programming & Game Development", "Programming & Game Development"],
+  },
+
+  /* Skills: level is 0-100. These are starting values, be honest and update as you grow. */
+  skills: {
+    technical: [
+      { name: "HTML", level: 37 }, { name: "CSS", level: 4 }, { name: "JavaScript", level: 15 },
+      { name: "Python", level: 20 }, { name: "PHP", level: 3 }, { name: "Git & GitHub", level: 20 },
+      { name: "Database", level: 15 },
+    ],
+    soft: [
+      { name: ["Komunikasi", "Communication"], level: 50 }, { name: ["Kerja Sama Tim", "Teamwork"], level: 55 },
+      { name: ["Pemecahan Masalah", "Problem Solving"], level: 45 }, { name: ["Manajemen Waktu", "Time Management"], level: 40 },
+    ],
+  },
+
+  categories: [
+    { id: "web", label: ["Web Development", "Web Development"] },
+    { id: "mobile", label: ["Mobile Development", "Mobile Development"] },
+    { id: "game", label: ["Game Development", "Game Development"] },
+    { id: "uiux", label: ["UI/UX Design", "UI/UX Design"] },
+  ],
+
+  /* Projects. Use "#" for demo/source until you have real links.
+     To add a GAME project later: copy a block, set cat: "game", add a thumbnail in assets/images/projects/.
+     Optional: add details: { background: [...], objectives: [...], ... } to override the default text. */
+  projects: [
+    {
+      id: "demo-web", cat: "web", demo: true,
+      title: ["Proyek Web (DEMO)", "Web Project (DEMO)"],
+      desc: ["Contoh kartu proyek web. Ganti dengan proyek aslimu.", "Sample web project card. Replace with your real project."],
+      tech: ["HTML", "CSS", "JavaScript"], thumb: "assets/images/projects/web.svg", live: "#", source: "#",
+    },
+    {
+      id: "demo-mobile", cat: "mobile", demo: true,
+      title: ["Aplikasi Mobile (DEMO)", "Mobile App (DEMO)"],
+      desc: ["Contoh kartu aplikasi mobile. Ganti dengan proyek aslimu.", "Sample mobile app card. Replace with your real project."],
+      tech: ["Android Studio", "Kotlin"], thumb: "assets/images/projects/mobile.svg", live: "#", source: "#",
+    },
+    {
+      id: "demo-uiux", cat: "uiux", demo: true,
+      title: ["Desain UI/UX (DEMO)", "UI/UX Design (DEMO)"],
+      desc: ["Contoh kartu desain antarmuka. Ganti dengan desainmu.", "Sample interface design card. Replace with your design."],
+      tech: ["Figma"], thumb: "assets/images/projects/uiux.svg", live: "#", source: "#",
+    },
+  ],
+
+  /* Default text for the "mission report" in project details. */
+  detailFields: [
+    { key: "background", label: ["Latar Belakang", "Background"] },
+    { key: "objectives", label: ["Tujuan", "Objectives"] },
+    { key: "problems", label: ["Masalah", "Problems"] },
+    { key: "process", label: ["Proses Pengembangan", "Development Process"] },
+    { key: "tech", label: ["Teknologi", "Technologies"] },
+    { key: "challenges", label: ["Tantangan", "Challenges"] },
+    { key: "solutions", label: ["Solusi", "Solutions"] },
+    { key: "results", label: ["Hasil", "Results"] },
+    { key: "lessons", label: ["Pelajaran", "Lessons Learned"] },
+  ],
+  detailPlaceholder: ["[PLACEHOLDER] Isi bagian ini dengan ceritamu sendiri.", "[PLACEHOLDER] Fill this section with your own story."],
+
+  /* Experience: don't invent achievements. Keep placeholders until real. */
+  timeline: [
+    { type: ["PKL", "Internship (PKL)"], title: ["Praktik Kerja Lapangan", "Work Placement"], date: "20XX", text: ["[PLACEHOLDER] Tempat, peran, dan hal yang dipelajari.", "[PLACEHOLDER] Place, role, and what you learned."] },
+    { type: ["Organisasi", "Organization"], title: ["Anggota Organisasi", "Organization Member"], date: "20XX", text: ["[PLACEHOLDER] Nama organisasi dan perannya.", "[PLACEHOLDER] Organization name and your role."] },
+    { type: ["Kepanitiaan", "Committee"], title: ["Panitia Kegiatan", "Event Committee"], date: "20XX", text: ["[PLACEHOLDER] Nama acara dan tugasmu.", "[PLACEHOLDER] Event name and your duties."] },
+    { type: ["Lomba", "Competition"], title: ["Peserta Lomba", "Competition Participant"], date: "20XX", text: ["[PLACEHOLDER] Nama lomba dan hasilnya.", "[PLACEHOLDER] Competition name and result."] },
+    { type: ["Pelatihan", "Training"], title: ["Pelatihan", "Training"], date: "20XX", text: ["[PLACEHOLDER] Topik pelatihan.", "[PLACEHOLDER] Training topic."] },
+    { type: ["Sertifikasi", "Certification"], title: ["Sertifikasi", "Certification"], date: "20XX", text: ["[PLACEHOLDER] Nama sertifikasi.", "[PLACEHOLDER] Certification name."] },
+  ],
+
+  certificates: [
+    { title: ["Sertifikat (PLACEHOLDER)", "Certificate (PLACEHOLDER)"], issuer: ["Penerbit", "Issuer"], year: "20XX", img: "assets/images/certificates/cert-placeholder.svg" },
+    { title: ["Sertifikat (PLACEHOLDER)", "Certificate (PLACEHOLDER)"], issuer: ["Penerbit", "Issuer"], year: "20XX", img: "assets/images/certificates/cert-placeholder.svg" },
+  ],
+  awards: [["[PLACEHOLDER] Penghargaan", "[PLACEHOLDER] Award"]],
+  trainings: [["[PLACEHOLDER] Pelatihan", "[PLACEHOLDER] Training"]],
+
+  /* Interface text: key: [Indonesia, English] */
+  ui: {
+    skip: ["Lewati ke konten", "Skip to content"],
+    nav_home: ["Beranda", "Home"], nav_about: ["Tentang", "About"], nav_skills: ["Keahlian", "Skills"],
+    nav_projects: ["Proyek", "Projects"], nav_experience: ["Pengalaman", "Experience"],
+    nav_education: ["Pendidikan", "Education"], nav_contact: ["Kontak", "Contact"],
+    hello: ["HALO, PENJELAJAH.", "HELLO, EXPLORER."],
+    intro: ["Ini arsip pribadiku: kumpulan siapa aku, apa yang kubuat, dan ke mana aku menuju.", "This is my personal archive: a collection of who I am, what I create, and where I'm heading."],
+    f_interest: ["Minat", "Interest"], f_location: ["Lokasi", "Location"], f_education: ["Pendidikan", "Education"],
+    cta_work: ["Lihat karyaku", "Explore my work"], cta_contact: ["Hubungi aku", "Contact me"],
+    about_title: ["Catatan Pribadi", "Personal Record"],
+    about_p1: ["Aku siswa jurusan PPLG yang sedang belajar membangun perangkat lunak dan gim. Aku suka mengubah ide menjadi sesuatu yang bisa dicoba orang lain.", "I'm a PPLG student learning to build software and games. I like turning ideas into something other people can try."],
+    about_p2: ["Saat ini aku memperdalam dasar web dan logika pemrograman, sambil mencoba proyek kecil secara rutin.", "Right now I'm strengthening web fundamentals and programming logic while trying small projects regularly."],
+    about_goal_l: ["Tujuan karier", "Career goal"],
+    about_goal: ["Menjadi software developer dan game developer.", "To become a software developer and game developer."],
+    about_field_l: ["Bidang", "Field"], about_school_l: ["Sekolah", "School"],
+    about_h2: ["Satuan waktu dan jarak pada sampul Golden Record diambil dari transisi atom hidrogen.", "The Golden Record's cover defines time and distance using the hydrogen atom's transition."],
+    recon_replay: ["Putar ulang transmisi", "Replay transmission"],
+    skills_title: ["Keahlian", "Skills"], skills_note: ["Angka adalah penilaian diri dan bisa diubah di config.js.", "Levels are self-assessed and editable in config.js."],
+    tech: ["Teknis", "Technical"], soft: ["Soft Skills", "Soft Skills"],
+    lv_beginner: ["Pemula", "Beginner"], lv_basic: ["Dasar", "Basic"], lv_inter: ["Menengah", "Intermediate"],
+    stat_projects: ["Proyek", "Projects"], stat_skills: ["Skill teknis", "Technical skills"], stat_certs: ["Sertifikat", "Certificates"], stat_acts: ["Kegiatan", "Activities"],
+    projects_title: ["Proyek", "Projects"], search_ph: ["Cari proyek...", "Search projects..."], search_l: ["Cari proyek", "Search projects"],
+    all: ["Semua", "All"], filter_l: ["Filter kategori", "Category filter"],
+    empty: ["Belum ada proyek di kategori ini. Tambahkan lewat config.js.", "No projects in this category yet. Add one in config.js."],
+    demo_tag: ["DEMO", "DEMO"], details: ["Detail", "Details"], live: ["Live Demo", "Live Demo"], source: ["Kode Sumber", "Source Code"],
+    soon: ["Segera hadir", "Coming soon"], close: ["Tutup", "Close"], report: ["Laporan Misi", "Mission Report"],
+    exp_title: ["Pengalaman & Kegiatan", "Experience & Activities"],
+    edu_title: ["Pendidikan & Sertifikat", "Education & Certificates"], edu_program: ["Program keahlian", "Program"], edu_period: ["Periode", "Period"],
+    certs: ["Sertifikat", "Certificates"], awards: ["Penghargaan", "Awards"], trainings: ["Pelatihan", "Training"],
+    contact_title: ["Kirim Sinyal", "Send a Signal"], contact_lead: ["Punya proyek atau pertanyaan? Tulis pesan; emailmu akan terbuka dengan pesan siap kirim.", "Have a project or a question? Write a message; your email app opens with it ready to send."],
+    f_name: ["Nama", "Name"], f_email: ["Email kamu", "Your email"], f_msg: ["Pesan", "Message"], send: ["Buka email", "Open email"],
+    form_err: ["Lengkapi semua kolom dengan email yang valid.", "Fill in every field with a valid email."], form_ok: ["Email dibuka. Tekan kirim di aplikasi emailmu.", "Email app opened. Press send there."],
+    send_email: ["Email langsung", "Email directly"], cv: ["Unduh CV", "Download CV"],
+    pulsar_cap: ["Peta pulsar pada sampul menunjukkan posisi Matahari. Di sini: asal sinyal ini.", "The cover's pulsar map locates the Sun. Here it marks where this signal comes from."],
+    footer_nav: ["Navigasi", "Navigation"], rights: ["Hak cipta dilindungi.", "All rights reserved."],
+    theme: ["Ganti tema", "Toggle theme"], lang: ["Ganti bahasa", "Switch language"], menu: ["Menu", "Menu"], top: ["Kembali ke atas", "Back to top"],
+    skip_load: ["Lewati", "Skip"],
+  },
+};
