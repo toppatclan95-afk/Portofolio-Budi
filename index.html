@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070a10">
+<title>Personal Space Exploration Archive · Nur Mukti Budiman</title>
+<meta name="description" content="Developer portfolio of Nur Mukti Budiman, presented as a space exploration archive. Not affiliated with NASA.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="intro" role="status">
+  <div class="sig"><i></i></div>
+  <p class="mono" id="il1">Signal detected</p>
+  <p class="mono" id="il2">Carrier locked · opening archive</p>
+  <h2>Personal Space<br>Exploration Archive</h2>
+  <button class="btn" id="skip" type="button">Skip intro</button>
+</div>
+
+<header class="top">
+  <a class="mono" href="#" aria-label="Archive home">Archive · NMB</a>
+  <button class="btn" id="recBtn" type="button" aria-haspopup="dialog">Golden Record</button>
+</header>
+
+<main id="home">
+  <div class="hd">
+    <h1>Personal Space Exploration Archive</h1>
+    <p class="lede" id="tag"></p>
+  </div>
+  <div class="orbit" id="orbit">
+    <div class="ring"></div><div class="ring i"></div><div class="sat" aria-hidden="true"></div>
+    <div class="planet" aria-hidden="true"></div>
+  </div>
+  <nav id="list" aria-label="Archive modules"></nav>
+</main>
+
+<section id="panel" hidden role="dialog" aria-modal="true" aria-labelledby="ptitle">
+  <div class="ph"><a class="btn" href="#" id="back">← Archive</a><span class="mono" id="pdes"></span></div>
+  <div class="pw"><h2 id="ptitle" tabindex="-1"></h2><div id="pbody"></div></div>
+</section>
+
+<dialog id="dlg"></dialog>
+<dialog id="rec"></dialog>
+
+<p class="mono foot">Independent student project. Not affiliated with or endorsed by NASA.</p>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
