@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0a08">
+<title>Budi — Portfolio</title>
+<meta name="description" content="Portfolio of Budi, kept as an archive.">
+<style>
+@font-face{font-family:Newsreader;src:url(fonts/newsreader.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(fonts/plexmono.woff2) format("woff2");font-display:swap}
+:root{--ink:#0b0a08;--bone:#e9e3d1;--gold:#c9a44c;--dim:#8c8574;--serif:Newsreader,Georgia,serif;--mono:"Plex Mono",ui-monospace,monospace;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{background:var(--ink);scroll-behavior:smooth}
+body{color:var(--bone);font:400 1.125rem/1.6 var(--serif);min-height:100dvh;overflow-x:hidden;-webkit-tap-highlight-color:transparent;padding-bottom:calc(4.5rem + env(safe-area-inset-bottom))}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.mono{font:400 .8125rem/1.5 var(--mono);color:var(--dim);letter-spacing:.02em}
+
+/* loader: the cover is etched, then lifted away */
+#ld{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--ink);transition:opacity .9s .2s,visibility 0s 1.1s}
+#ld.go{opacity:0;visibility:hidden}
+#ld svg{width:min(72vw,360px);overflow:visible}
+#ld line,#ld circle{fill:none;stroke:var(--gold);stroke-width:.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.8s cubic-bezier(.65,0,.35,1) forwards}
+#ld line:nth-child(odd){animation-delay:.25s}
+#ld circle{animation-delay:.9s}
+#ld p{position:absolute;bottom:calc(8vh + env(safe-area-inset-bottom));opacity:0;animation:fade .8s 1.6s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:1}}
+
+/* hero + record */
+.hero{position:relative;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:0 1.5rem calc(6rem + env(safe-area-inset-bottom))}
+.rec{position:absolute;top:calc(env(safe-area-inset-top) + 6svh);left:50%;width:min(128vw,760px);aspect-ratio:1;translate:-38% 0;border-radius:50%;
+ background:
+  repeating-radial-gradient(circle,rgba(0,0,0,.22) 0 .7px,transparent .7px 2.6px),
+  conic-gradient(from 25deg,#4a3a17,#c9a44c 8%,#f3dc92 14%,#9a7a33 22%,#3b2e12 34%,#7d6228 46%,#d8b95e 56%,#fff0b8 60%,#a98a3d 66%,#3b2e12 80%,#8f7230 90%,#4a3a17);
+ box-shadow:inset 0 0 0 2px #1a1409,inset 0 0 0 5px rgba(255,235,170,.18),inset 0 0 60px rgba(0,0,0,.55),0 30px 80px #000}
+.rec svg{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
+h1{position:relative;font-weight:300;font-size:clamp(5.5rem,27vw,13rem);line-height:.9;letter-spacing:-.045em;font-variation-settings:"opsz" 72}
+.hero .lede{position:relative;max-width:28ch;margin-top:1.25rem;font-size:1.3125rem;line-height:1.4}
+.hero .mono{position:relative;margin-top:1.5rem}
+
+section{padding:5rem 1.5rem 1rem;max-width:44rem;margin:auto}
+h2{font:400 .8125rem/1.5 var(--mono);color:var(--gold);margin-bottom:1.5rem;letter-spacing:.02em}
+
+/* tracks */
+details{border-top:1px solid #2a261c}
+details:last-of-type{border-bottom:1px solid #2a261c}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:.25rem 1rem;align-items:baseline;padding:1.1rem 0;min-height:48px;touch-action:manipulation}
+summary::-webkit-details-marker{display:none}
+summary b{font-weight:400;font-size:clamp(1.6rem,6vw,2.1rem);line-height:1.15;letter-spacing:-.02em}
+summary .mono{grid-column:1}
+summary::after{content:"+";grid-row:1;grid-column:2;font:400 1.25rem var(--mono);color:var(--gold);transition:rotate .25s}
+details[open] summary::after{rotate:45deg}
+details p{padding:0 0 1.5rem;max-width:34ch;color:#cfc8b4}
+@media(hover:hover){summary:hover b{color:var(--gold)}}
+
+.about p{font-size:1.4rem;line-height:1.5;max-width:30ch}
+.contact a{display:block;font-size:clamp(1.6rem,6vw,2.1rem);letter-spacing:-.02em;text-decoration:none;padding:.5rem 0;border-bottom:1px solid #2a261c}
+@media(hover:hover){.contact a:hover{color:var(--gold)}}
+
+/* nav: tick lengths echo the pulsar lines on the cover */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:space-around;padding:.25rem 1rem calc(.25rem + env(safe-area-inset-bottom));background:rgba(11,10,8,.94);border-top:1px solid #2a261c}
+nav a{display:flex;align-items:center;gap:.6rem;min-height:48px;padding:0 .5rem;text-decoration:none;font:400 .8125rem var(--mono);color:var(--dim)}
+nav a i{display:block;height:1px;background:var(--gold)}
+nav a:nth-child(1) i{width:10px}nav a:nth-child(2) i{width:22px}nav a:nth-child(3) i{width:16px}
+@media(min-width:760px){.rec{translate:-10% 0;top:4svh}.hero{padding:0 4rem 7rem}}
+@media(prefers-reduced-motion:reduce){#ld{display:none}html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="ld" aria-hidden="true"><svg viewBox="-50 -50 100 100" id="ldsvg"></svg><p class="mono">Sounds of Earth · opening archive</p></div>
+
+<header class="hero" id="top">
+  <div class="rec" aria-hidden="true"><svg id="etch" viewBox="-100 -100 200 200"></svg></div>
+  <h1>Budi</h1>
+  <p class="lede" id="lede"></p>
+  <p class="mono">Archive No. 01 · compiled 2026</p>
+</header>
+
+<main>
+  <section class="about" id="about"><h2>About the sender</h2><p id="about-t"></p></section>
+  <section id="work"><h2>Recorded work</h2><div id="tracks"></div></section>
+  <section class="contact" id="contact"><h2>Transmit a reply</h2><div id="links"></div></section>
+</main>
+
+<nav aria-label="Sections">
+  <a href="#about"><i></i>About</a><a href="#work"><i></i>Work</a><a href="#contact"><i></i>Contact</a>
+</nav>
+
+<script>
+/* ---- EDIT YOUR CONTENT HERE ---- */
+const C={
+  lede:"Designer and developer making clear, durable things for the web.",
+  about:"I build interfaces the way archivists keep records: carefully, with a reason for every mark. Replace this text with your own story.",
+  work:[
+    {t:"Project One",m:"2026 · Web design",d:"A short, honest description of what this was, what you did and what changed because of it."},
+    {t:"Project Two",m:"2025 · Development",d:"Another project. Say what the problem was and how you solved it."},
+    {t:"Project Three",m:"2025 · Branding",d:"Keep each entry to two or three sentences."},
+    {t:"Project Four",m:"2024 · Product",d:"Add or remove entries freely; the page adapts."}
+  ],
+  links:[["Email","mailto:you@example.com"],["GitHub","https://github.com/toppatclan95-afk"],["Instagram","#"]]
+};
+/* -------------------------------- */
+const $=id=>document.getElementById(id);
+$("lede").textContent=C.lede;$("about-t").textContent=C.about;
+$("tracks").innerHTML=C.work.map(w=>`<details><summary><b>${w.t}</b><span class="mono">${w.m}</span></summary><p>${w.d}</p></details>`).join("");
+$("links").innerHTML=C.links.map(l=>`<a href="${l[1]}">${l[0]}</a>`).join("");
+
+/* pulsar-map motif: 14 lines of differing length from one origin */
+const L=[[0,.8],[24,.55],[51,.95],[78,.4],[104,.7],[131,.6],[158,.9],[186,.45],[213,.75],[240,.5],[262,.85],[290,.6],[318,.95],[342,.5]];
+const pl=(r,a=1)=>L.map(([d,k])=>{const t=d*Math.PI/180;return `<line pathLength="1" x1="0" y1="0" x2="${(Math.cos(t)*r*k).toFixed(2)}" y2="${(Math.sin(t)*r*k).toFixed(2)}"/>`}).join("");
+$("ldsvg").innerHTML=pl(46)+`<circle pathLength="1" r="2.5" cx="0" cy="0"/><circle pathLength="1" r="48"/>`;
+
+/* etched layer of the record: track bands, label, pulsar lines */
+const bands=[88,80,72,64,56,48,40,34].map((r,i)=>`<circle r="${r}" fill="none" stroke="rgba(0,0,0,.38)" stroke-width=".35" ${i%2?'stroke-dasharray="1.2 .8"':''}/>`).join("");
+$("etch").innerHTML=`<defs><radialGradient id="al"><stop offset="0" stop-color="#e2dac2"/><stop offset="1" stop-color="#a99f85"/></radialGradient></defs>${bands}
+<circle r="27" fill="url(#al)" stroke="#2a2314" stroke-width=".6"/>
+<g stroke="#2b2418" stroke-width=".5" stroke-linecap="round">${L.map(([d,k])=>{const t=d*Math.PI/180;return `<line x1="0" y1="0" x2="${(Math.cos(t)*21*k).toFixed(2)}" y2="${(Math.sin(t)*21*k).toFixed(2)}"/>`}).join("")}</g>
+<circle r="2.4" fill="#0b0a08"/>`;
+
+/* scroll turns the disc; the light stays where it is */
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches,etch=$("etch");let y=0,t=0;
+if(!reduce){const spin=()=>{t+=.012;etch.style.transform=`rotate(${(y*.08+t).toFixed(2)}deg)`;requestAnimationFrame(spin)};spin();addEventListener("scroll",()=>y=scrollY,{passive:true})}
+
+/* loader: once per session, tap to skip */
+const ld=$("ld"),done=()=>ld.classList.add("go");
+if(sessionStorage.getItem("seen")||reduce){ld.remove()}else{setTimeout(done,3400);ld.addEventListener("click",done);try{sessionStorage.setItem("seen","1")}catch(e){}}
+</script>
+</body>
+</html>
